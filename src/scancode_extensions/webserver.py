@@ -31,7 +31,7 @@ def default_log_config():
 def start(log_config, workers, port):
     check_environment()
 
-    uvicorn.run("scancode_extensions.service:app", host="0.0.0.0", port=port, workers=workers, log_config=log_config,
+    uvicorn.run("scancode_extensions.service:app", host="127.0.0.1", port=port, workers=workers, log_config=log_config,
                 timeout_graceful_shutdown=5)
 
 
@@ -54,4 +54,4 @@ def check_environment():
 
 
 if __name__ == "__main__":
-    uvicorn.run("scancode_extensions.service:app", host="0.0.0.0", port=8000, log_config=str(default_log_config()))
+    uvicorn.run("scancode_extensions.service:app", host="127.0.0.1", port=8000, log_config=str(default_log_config()))
