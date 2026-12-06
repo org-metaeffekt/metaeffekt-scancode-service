@@ -45,10 +45,16 @@ or if you have pipx installed, use
 ```bash
 python -m pipx install WHEEL_FILE
 ```
+
+or
+ 
+```bash
+python3 -m pipx install WHEEL_FILE
+```
 or
 
 ```bash
-pipx install WHEEL_FILE --force
+pipx install WHEEL_FILE --force --include-deps
 ```
 
 ## Usage
