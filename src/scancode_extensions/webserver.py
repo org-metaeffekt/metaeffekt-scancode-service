@@ -26,12 +26,13 @@ def default_log_config():
 @click.command()
 @click.option('--workers', default=1, help="Number of parallel workers.")
 @click.option('--log-config', default=default_log_config(), help="Configuration file for logging.")
+@click.option('--host', default="127.0.0.1", help="Address to accept connections on.")
 @click.option('--port', default=8000, help="Port to accept connections.")
 @click.version_option(package_name="scancode_service")
-def start(log_config, workers, port):
+def start(log_config, workers, host, port):
     check_environment()
 
-    uvicorn.run("scancode_extensions.service:app", host="127.0.0.1", port=port, workers=workers, log_config=log_config,
+    uvicorn.run("scancode_extensions.service:app", host=host, port=port, workers=workers, log_config=log_config,
                 timeout_graceful_shutdown=5)
 
 

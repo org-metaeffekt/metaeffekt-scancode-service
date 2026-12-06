@@ -115,6 +115,11 @@ scancode-service
 
 which will start the service.
 
+By default, the service accepts connections only from the local machine (`127.0.0.1`). To accept connections on
+another address, pass `--host`, for example `scancode-service --host 0.0.0.0` for all interfaces. The Docker image
+does this, so that the published port is reachable. The service has no authentication: only open it to networks
+you trust.
+
 At [http://localhost:8000/docs](http://localhost:8000/docs) you will find a documentation of the API. Scan requests can be initiated by a
 post request to [http://localhost:8000/scan](http://localhost:8000/scan). For the  status of the service and an overview over the current
 scans send a get request to [http://localhost:8000/scan](http://localhost:8000/scan).

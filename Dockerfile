@@ -52,4 +52,4 @@ COPY --from=build-stage --chown=python:python /app /app
 
 ENV PATH="/app/.venv/bin:$PATH"
 
-CMD ["scancode-service"]
+CMD ["scancode-service", "--host", "0.0.0.0"]
